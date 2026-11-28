@@ -31,6 +31,12 @@ try {
   await page.goto('http://127.0.0.1:3030/workspace');
   await page.getByRole('link',{name:/Buka POS Kedai/}).waitFor();
   await page.getByRole('link',{name:/Buka Telcohauz Market/}).waitFor();
+  await page.getByRole('heading', { name: 'Ruang Kerja BOZ' }).waitFor();
+  assert.equal(await page.getByRole('region', { name: 'Alat BOZ' }).getByRole('link').count(), 4);
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  }
   await page.goto('http://127.0.0.1:3030/pos');
   await page.getByRole('heading',{name:'Point of Sale Kedai'}).waitFor();
   await page.getByRole('button',{name:'Log masuk POS'}).waitFor();
