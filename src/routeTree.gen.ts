@@ -13,7 +13,9 @@ import { Route as WorkspaceRouteImport } from './routes/workspace'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as PosRouteImport } from './routes/pos'
 import { Route as MasterProductsRouteImport } from './routes/master-products'
+import { Route as MarketRouteImport } from './routes/market'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as CatalogRouteImport } from './routes/catalog'
@@ -52,9 +54,19 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PosRoute = PosRouteImport.update({
+  id: '/pos',
+  path: '/pos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MasterProductsRoute = MasterProductsRouteImport.update({
   id: '/master-products',
   path: '/master-products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketRoute = MarketRouteImport.update({
+  id: '/market',
+  path: '/market',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -153,7 +165,9 @@ export interface FileRoutesByFullPath {
   '/catalog': typeof CatalogRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/market': typeof MarketRoute
   '/master-products': typeof MasterProductsRoute
+  '/pos': typeof PosRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify': typeof VerifyRoute
@@ -176,7 +190,9 @@ export interface FileRoutesByTo {
   '/catalog': typeof CatalogRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/market': typeof MarketRoute
   '/master-products': typeof MasterProductsRoute
+  '/pos': typeof PosRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify': typeof VerifyRoute
@@ -200,7 +216,9 @@ export interface FileRoutesById {
   '/catalog': typeof CatalogRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/market': typeof MarketRoute
   '/master-products': typeof MasterProductsRoute
+  '/pos': typeof PosRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify': typeof VerifyRoute
@@ -225,7 +243,9 @@ export interface FileRouteTypes {
     | '/catalog'
     | '/forgot-password'
     | '/login'
+    | '/market'
     | '/master-products'
+    | '/pos'
     | '/register'
     | '/reset-password'
     | '/verify'
@@ -248,7 +268,9 @@ export interface FileRouteTypes {
     | '/catalog'
     | '/forgot-password'
     | '/login'
+    | '/market'
     | '/master-products'
+    | '/pos'
     | '/register'
     | '/reset-password'
     | '/verify'
@@ -271,7 +293,9 @@ export interface FileRouteTypes {
     | '/catalog'
     | '/forgot-password'
     | '/login'
+    | '/market'
     | '/master-products'
+    | '/pos'
     | '/register'
     | '/reset-password'
     | '/verify'
@@ -296,7 +320,9 @@ export interface RootRouteChildren {
   CatalogRoute: typeof CatalogRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
+  MarketRoute: typeof MarketRoute
   MasterProductsRoute: typeof MasterProductsRoute
+  PosRoute: typeof PosRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   VerifyRoute: typeof VerifyRoute
@@ -333,11 +359,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pos': {
+      id: '/pos'
+      path: '/pos'
+      fullPath: '/pos'
+      preLoaderRoute: typeof PosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/master-products': {
       id: '/master-products'
       path: '/master-products'
       fullPath: '/master-products'
       preLoaderRoute: typeof MasterProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market': {
+      id: '/market'
+      path: '/market'
+      fullPath: '/market'
+      preLoaderRoute: typeof MarketRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -520,7 +560,9 @@ const rootRouteChildren: RootRouteChildren = {
   CatalogRoute: CatalogRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
+  MarketRoute: MarketRoute,
   MasterProductsRoute: MasterProductsRoute,
+  PosRoute: PosRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   VerifyRoute: VerifyRoute,
