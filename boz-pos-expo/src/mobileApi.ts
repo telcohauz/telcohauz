@@ -3,8 +3,8 @@
  * Do not expose product/supplier/price administration to the POS app.
  */
 import type {Item,Job} from './demo';
-export type AssignedShop={id:string;name:string;role:string};
-export type MobileSession={accessToken:string;userId:string;shops:AssignedShop[]};
+import type {MobileSession} from '../../packages/platform/pos/types.ts';
+export type {AssignedShop,MobileSession} from '../../packages/platform/pos/types.ts';
 type Requester=typeof fetch;
 function object(value:unknown):Record<string,unknown>{
  if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Invalid API response shape');

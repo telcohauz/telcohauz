@@ -1,6 +1,6 @@
+import type {Item,Job} from "../../packages/platform/pos/types.ts";
+export type {Item,Job} from "../../packages/platform/pos/types.ts";
 export type ShopId='shop-a'|'shop-b';
-export type Item={id:string;shop:string;sku:string;barcode:string;name:string;price:number;qty:number};
-export type Job={id:string;shop:string;device:string;issue:string;status:string};
 export const labels:Record<ShopId,string>={'shop-a':'Telcohauz Demo Shop A','shop-b':'Example Shop B'};
 export const items:Item[]=[
 {id:'1',shop:'shop-a',sku:'A-CABLE',barcode:'9557000000001',name:'USB-C Cable',price:1500,qty:42},
